@@ -102,6 +102,13 @@ There is no test suite.
   Keep pages statically prerendered (no `dynamic = "force-dynamic"` on pages, no ISR) so
   the worker stays small. Per request the worker only runs the locale middleware, serves the
   prerendered HTML, and executes code for `/api/contact` and unknown paths (not-found).
+- `open-next.config.ts` must keep the static-assets incremental cache and
+  `enableCacheInterception: true`. Without them OpenNext re-renders every page per request
+  (`x-nextjs-cache: MISS`, 20 ms+ CPU) and Cloudflare kills requests on the free plan. A
+  healthy page response carries `x-opennext-cache: HIT`.
+- Files that browsers and bots request by default (`favicon.ico`, `apple-touch-icon.png`,
+  `sitemap.xml`) live in `public/` so they are served as static assets and never invoke the
+  worker. Add new routes to `public/sitemap.xml` by hand.
   Bundle after i18n: about 1 MiB gzipped.
 - Secrets go in the dashboard or `npx wrangler secret put`; never in `wrangler.jsonc`.
 - Custom domains are the `routes` entries in `wrangler.jsonc` (`suryca.com` and
