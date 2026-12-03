@@ -11,7 +11,11 @@ through OpenNext.
 
 ## Stack
 
-- Next.js 15 (App Router) + React 19 + TypeScript, strict mode.
+- Next.js 16.4 (App Router) + React 19 + TypeScript, strict mode. `next` is pinned to `~16.4.6`:
+  with OpenNext 1.20.19, Next 16.5.0 returns 500 for everything that reaches the Next server
+  (`/api/contact`, not-found) with "Dynamic require of functions-config-manifest.json". Before
+  raising it, run `npm run preview` and check a 404 page and a POST to `/api/contact`.
+  `middleware.ts` still works but is deprecated in favour of `proxy.ts`.
 - No CSS framework. Design tokens live as CSS variables in `app/globals.css` (`--sy-*`),
   with a handful of `sy-*` utility classes (buttons, nav, forms, responsive grids).
   Everything else is inline `style={{ }}` on JSX, matching the original design.
@@ -21,7 +25,8 @@ through OpenNext.
 - next-intl 4 for languages: `localePrefix: "as-needed"`, English unprefixed, Hindi at `/hi`,
   detection and cookie off. Messages in `messages/<locale>.json`, typed via `global.d.ts`.
 - Path alias `@/` maps to the repo root (`@/components/...`, `@/lib/...`).
-- ESLint 9 flat config in `eslint.config.mjs` (next/core-web-vitals + next/typescript).
+- ESLint 9 flat config in `eslint.config.mjs`, importing eslint-config-next's flat configs
+  directly (core-web-vitals + typescript).
 
 ## Commands
 
